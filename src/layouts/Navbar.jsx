@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Calendar, ChevronDown } from 'lucide-react';
+import { Menu, X, Calendar, ChevronDown, LogOut, User, LayoutList } from 'lucide-react';
 import { NAV_LINKS } from '../utils/constants';
+import { useUserAuth } from '../context/UserAuthContext';
 import Button from '../components/Button';
 import logo from '../assets/images/logo.jpg';
 
@@ -13,9 +14,11 @@ const servicesDropdown = [
 ];
 
 export default function Navbar() {
+  const { isLoggedIn, currentUser, logout } = useUserAuth();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [userMenuOpen, setUserMenuOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -38,7 +41,17 @@ export default function Navbar() {
 
   const goToBooking = () => {
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
-    navigate('/booking');
+    if (!isLoggedIn) {
+      navigate('/signup?redirect=/booking');
+    } else {
+      navigate('/booking');
+    }
+  };
+
+  const handleLogout = () => {
+    logout();
+    navigate('/');
+    setUserMenuOpen(false);
   };
 
   const isServicePath = servicesDropdown.some((s) => location.pathname === s.path);
@@ -150,7 +163,55 @@ export default function Navbar() {
             })}
           </div>
 
-          <div className="hidden lg:block">
+          <div className="hidden lg:flex items-center gap-3">
+            {isLoggedIn ? (
+              <div className="relative">
+                <button
+                  onClick={() => setUserMenuOpen(!userMenuOpen)}
+                  className="flex items-center gap-2 px-4 py-2 rounded-xl glass border border-white/5 hover:border-cyan/20 transition-all"
+                >
+                  <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-cyan/20 to-lime/20 flex items-center justify-center border border-cyan/20">
+                    <User size={14} className="text-cyan" />
+                  </div>
+                  <span className="text-sm font-medium text-brand-white">{currentUser?.name?.split(' ')[0]}</span>
+                  <ChevronDown size={14} className={`text-gray-400 transition-transform ${userMenuOpen ? 'rotate-180' : ''}`} />
+                </button>
+                <AnimatePresence>
+                  {userMenuOpen && (
+                    <motion.div
+                      className="absolute right-0 top-full mt-2 w-56 glass rounded-2xl py-3 overflow-hidden border border-white/5 z-50"
+                      initial={{ opacity: 0, y: -8, scale: 0.96 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, y: -8, scale: 0.96 }}
+                      transition={{ duration: 0.2 }}
+                    >
+                      <div className="px-5 py-2 border-b border-white/5 mb-2">
+                        <p className="text-sm font-semibold text-brand-white truncate">{currentUser?.name}</p>
+                        <p className="text-xs text-gray-500 truncate">{currentUser?.email}</p>
+                      </div>
+                      <button
+                        onClick={() => { navigate('/my-bookings'); setUserMenuOpen(false); }}
+                        className="w-full flex items-center gap-3 px-5 py-2.5 text-sm text-gray-400 hover:text-cyan hover:bg-white/5 transition-colors"
+                      >
+                        <LayoutList size={16} />
+                        My Bookings
+                      </button>
+                      <button
+                        onClick={handleLogout}
+                        className="w-full flex items-center gap-3 px-5 py-2.5 text-sm text-gray-400 hover:text-rose hover:bg-white/5 transition-colors"
+                      >
+                        <LogOut size={16} />
+                        Logout
+                      </button>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            ) : (
+              <Button size="sm" variant="outline" onClick={() => navigate('/signup')}>
+                Sign Up
+              </Button>
+            )}
             <Button
               size="sm"
               icon={Calendar}
@@ -221,10 +282,42 @@ export default function Navbar() {
                   </Link>
                 </motion.div>
               ))}
+              {!isLoggedIn ? (
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: (NAV_LINKS.length + servicesDropdown.length) * 0.1 }}
+                >
+                  <Button size="lg" variant="outline" onClick={() => navigate('/signup')}>
+                    Sign Up
+                  </Button>
+                </motion.div>
+              ) : (
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: (NAV_LINKS.length + servicesDropdown.length) * 0.1 }}
+                  className="flex flex-col items-center gap-4"
+                >
+                  <span className="text-brand-white font-medium">{currentUser?.name}</span>
+                  <button
+                    onClick={() => navigate('/my-bookings')}
+                    className="text-lg font-medium text-cyan hover:text-lime transition-colors"
+                  >
+                    My Bookings
+                  </button>
+                  <button
+                    onClick={handleLogout}
+                    className="text-lg font-medium text-gray-400 hover:text-rose transition-colors"
+                  >
+                    Logout
+                  </button>
+                </motion.div>
+              )}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: (NAV_LINKS.length + servicesDropdown.length) * 0.1 }}
+                transition={{ delay: (NAV_LINKS.length + servicesDropdown.length + (isLoggedIn ? 3 : 1)) * 0.1 }}
               >
                 <Button size="lg" icon={Calendar} onClick={goToBooking}>
                   Book Now

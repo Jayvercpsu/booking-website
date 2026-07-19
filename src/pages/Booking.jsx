@@ -1,9 +1,10 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   User, Mail, Phone, Calendar, Clock, MapPin, Users, FileText,
   DollarSign, Monitor, Volume2, Lightbulb, Layers, ArrowRight,
-  CheckCircle, ArrowLeft, ExternalLink
+  CheckCircle, ArrowLeft, ExternalLink, House
 } from 'lucide-react';
 import { COMPANY, EVENT_TYPES, SERVICES } from '../utils/constants';
 import { fadeIn, staggerContainer } from '../utils/animations';
@@ -14,6 +15,7 @@ import Textarea from '../components/Textarea';
 import Select from '../components/Select';
 import Checkbox from '../components/Checkbox';
 import { useBooking } from '../context/BookingContext';
+import { useUserAuth } from '../context/UserAuthContext';
 import toast from 'react-hot-toast';
 
 const serviceList = SERVICES.map((s) => ({
@@ -23,7 +25,9 @@ const serviceList = SERVICES.map((s) => ({
 }));
 
 export default function Booking() {
+  const navigate = useNavigate();
   const { state, dispatch, submitBooking } = useBooking();
+  const { addBooking } = useUserAuth();
   const [step, setStep] = useState(1);
   const [submitted, setSubmitted] = useState(false);
   const [errors, setErrors] = useState({});
@@ -51,14 +55,15 @@ export default function Booking() {
   };
 
   const handleNext = () => {
-    if (step === 1 && validateStep1()) setStep(2);
-    else if (step === 2 && validateStep2()) setStep(3);
+    if (step === 1 && validateStep1()) { setStep(2); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    else if (step === 2 && validateStep2()) { setStep(3); window.scrollTo({ top: 0, behavior: 'smooth' }); }
     else if (step === 3) {
       if (state.services.length === 0) {
         toast.error('Please select at least one service');
         return;
       }
       setStep(4);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
 
@@ -67,8 +72,10 @@ export default function Booking() {
       toast.error('Please select at least one service');
       return;
     }
-    submitBooking();
+    const booking = submitBooking();
+    addBooking(booking);
     setSubmitted(true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleBookAnother = () => {
@@ -170,8 +177,8 @@ export default function Booking() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.5 }}
               >
-                <Button variant="secondary" onClick={() => setSubmitted(false)}>
-                  Close
+                <Button variant="secondary" icon={House} onClick={() => navigate('/')}>
+                  Back to Home
                 </Button>
                 <Button onClick={handleBookAnother}>
                   Book Another
@@ -212,205 +219,205 @@ export default function Booking() {
                         Customer Information
                       </h3>
                       <div className="space-y-6">
-                        <Input
-                          label="Full Name"
-                          icon={User}
-                          value={state.customerInfo.name}
-                          onChange={(e) => dispatch({ type: 'UPDATE_CUSTOMER_INFO', payload: { name: e.target.value } })}
-                          error={errors.name}
-                        />
-                        <Input
-                          label="Email Address"
-                          icon={Mail}
-                          type="email"
-                          value={state.customerInfo.email}
-                          onChange={(e) => dispatch({ type: 'UPDATE_CUSTOMER_INFO', payload: { email: e.target.value } })}
-                          error={errors.email}
-                        />
-                        <Input
-                          label="Phone Number"
-                          icon={Phone}
-                          type="tel"
-                          value={state.customerInfo.phone}
-                          onChange={(e) => dispatch({ type: 'UPDATE_CUSTOMER_INFO', payload: { phone: e.target.value } })}
-                          error={errors.phone}
-                        />
-                      </div>
-                    </motion.div>
-                  )}
-
-                  {step === 2 && (
-                    <motion.div variants={staggerContainer(0.05)} initial="initial" animate="animate">
-                      <h3 className="text-2xl font-display font-bold text-brand-white mb-8 flex items-center gap-3">
-                        <FileText size={24} className="text-cyan" />
-                        Event Information
-                      </h3>
-                      <div className="space-y-6">
-                        <Input
-                          label="Event Name"
-                          icon={FileText}
-                          value={state.eventInfo.eventName}
-                          onChange={(e) => dispatch({ type: 'UPDATE_EVENT_INFO', payload: { eventName: e.target.value } })}
-                          error={errors.eventName}
-                        />
-                        <Select
-                          label="Event Type"
-                          icon={FileText}
-                          options={EVENT_TYPES}
-                          value={state.eventInfo.eventType}
-                          onChange={(e) => dispatch({ type: 'UPDATE_EVENT_INFO', payload: { eventType: e.target.value } })}
-                          error={errors.eventType}
-                        />
-                        <Input
-                          label="Event Location"
-                          icon={MapPin}
-                          value={state.eventInfo.location}
-                          onChange={(e) => dispatch({ type: 'UPDATE_EVENT_INFO', payload: { location: e.target.value } })}
-                          error={errors.location}
-                        />
-                        <div className="grid sm:grid-cols-3 gap-6">
                           <Input
-                            label="Event Date"
-                            icon={Calendar}
-                            type="date"
-                            value={state.eventInfo.date}
-                            onChange={(e) => dispatch({ type: 'UPDATE_EVENT_INFO', payload: { date: e.target.value } })}
-                            error={errors.date}
+                            label="Full Name"
+                            icon={User}
+                            value={state.customerInfo.name}
+                            onChange={(e) => dispatch({ type: 'UPDATE_CUSTOMER_INFO', payload: { name: e.target.value } })}
+                            error={errors.name}
                           />
                           <Input
-                            label="Start Time"
-                            icon={Clock}
-                            type="time"
-                            value={state.eventInfo.startTime}
-                            onChange={(e) => dispatch({ type: 'UPDATE_EVENT_INFO', payload: { startTime: e.target.value } })}
-                            error={errors.startTime}
+                            label="Email Address"
+                            icon={Mail}
+                            type="email"
+                            value={state.customerInfo.email}
+                            onChange={(e) => dispatch({ type: 'UPDATE_CUSTOMER_INFO', payload: { email: e.target.value } })}
+                            error={errors.email}
                           />
                           <Input
-                            label="End Time"
-                            icon={Clock}
-                            type="time"
-                            value={state.eventInfo.endTime}
-                            onChange={(e) => dispatch({ type: 'UPDATE_EVENT_INFO', payload: { endTime: e.target.value } })}
-                            error={errors.endTime}
+                            label="Phone Number"
+                            icon={Phone}
+                            type="tel"
+                            value={state.customerInfo.phone}
+                            onChange={(e) => dispatch({ type: 'UPDATE_CUSTOMER_INFO', payload: { phone: e.target.value } })}
+                            error={errors.phone}
                           />
                         </div>
-                        <Input
-                          label="Expected Guests"
-                          icon={Users}
-                          type="number"
-                          value={state.eventInfo.expectedGuests}
-                          onChange={(e) => dispatch({ type: 'UPDATE_EVENT_INFO', payload: { expectedGuests: e.target.value } })}
-                        />
-                      </div>
-                    </motion.div>
-                  )}
+                      </motion.div>
+                    )}
 
-                  {step === 3 && (
-                    <motion.div variants={staggerContainer(0.05)} initial="initial" animate="animate">
-                      <h3 className="text-2xl font-display font-bold text-brand-white mb-8 flex items-center gap-3">
-                        <Monitor size={24} className="text-cyan" />
-                        Select Services
-                      </h3>
-                      <div className="grid sm:grid-cols-2 gap-4">
-                        {serviceList.map((service) => (
-                          <Checkbox
-                            key={service.id}
-                            label={service.label}
-                            icon={service.icon}
-                            checked={state.services.includes(service.id)}
-                            onChange={() => dispatch({ type: 'TOGGLE_SERVICE', payload: service.id })}
+                    {step === 2 && (
+                      <motion.div variants={staggerContainer(0.05)} initial="initial" animate="animate">
+                        <h3 className="text-2xl font-display font-bold text-brand-white mb-8 flex items-center gap-3">
+                          <FileText size={24} className="text-cyan" />
+                          Event Information
+                        </h3>
+                        <div className="space-y-6">
+                          <Input
+                            label="Event Name"
+                            icon={FileText}
+                            value={state.eventInfo.eventName}
+                            onChange={(e) => dispatch({ type: 'UPDATE_EVENT_INFO', payload: { eventName: e.target.value } })}
+                            error={errors.eventName}
                           />
-                        ))}
-                      </div>
-                      <div className="mt-8 space-y-6">
-                        <Textarea
-                          label="Additional Notes"
-                          icon={FileText}
-                          value={state.additionalNotes}
-                          onChange={(e) => dispatch({ type: 'UPDATE_NOTES', payload: e.target.value })}
-                        />
-                        <Input
-                          label="Estimated Budget"
-                          icon={DollarSign}
-                          type="text"
-                          placeholder="e.g. PHP 50,000 - PHP 100,000"
-                          value={state.estimatedBudget}
-                          onChange={(e) => dispatch({ type: 'UPDATE_BUDGET', payload: e.target.value })}
-                        />
-                      </div>
-                    </motion.div>
-                  )}
-
-                  {step === 4 && (
-                    <motion.div variants={staggerContainer(0.05)} initial="initial" animate="animate">
-                      <h3 className="text-2xl font-display font-bold text-brand-white mb-8 flex items-center gap-3">
-                        <CheckCircle size={24} className="text-cyan" />
-                        Review Your Booking
-                      </h3>
-
-                      <div className="space-y-6">
-                        <div className="glass rounded-2xl p-6">
-                          <h4 className="text-cyan text-sm font-semibold tracking-wider uppercase mb-4">Customer Information</h4>
-                          <div className="space-y-2">
-                            <p className="text-brand-white"><span className="text-gray-400">Name:</span> {state.customerInfo.name}</p>
-                            <p className="text-brand-white"><span className="text-gray-400">Email:</span> {state.customerInfo.email}</p>
-                            <p className="text-brand-white"><span className="text-gray-400">Phone:</span> {state.customerInfo.phone}</p>
+                          <Select
+                            label="Event Type"
+                            icon={FileText}
+                            options={EVENT_TYPES}
+                            value={state.eventInfo.eventType}
+                            onChange={(e) => dispatch({ type: 'UPDATE_EVENT_INFO', payload: { eventType: e.target.value } })}
+                            error={errors.eventType}
+                          />
+                          <Input
+                            label="Event Location"
+                            icon={MapPin}
+                            value={state.eventInfo.location}
+                            onChange={(e) => dispatch({ type: 'UPDATE_EVENT_INFO', payload: { location: e.target.value } })}
+                            error={errors.location}
+                          />
+                          <div className="grid sm:grid-cols-3 gap-6">
+                            <Input
+                              label="Event Date"
+                              icon={Calendar}
+                              type="date"
+                              value={state.eventInfo.date}
+                              onChange={(e) => dispatch({ type: 'UPDATE_EVENT_INFO', payload: { date: e.target.value } })}
+                              error={errors.date}
+                            />
+                            <Input
+                              label="Start Time"
+                              icon={Clock}
+                              type="time"
+                              value={state.eventInfo.startTime}
+                              onChange={(e) => dispatch({ type: 'UPDATE_EVENT_INFO', payload: { startTime: e.target.value } })}
+                              error={errors.startTime}
+                            />
+                            <Input
+                              label="End Time"
+                              icon={Clock}
+                              type="time"
+                              value={state.eventInfo.endTime}
+                              onChange={(e) => dispatch({ type: 'UPDATE_EVENT_INFO', payload: { endTime: e.target.value } })}
+                              error={errors.endTime}
+                            />
                           </div>
+                          <Input
+                            label="Expected Guests"
+                            icon={Users}
+                            type="number"
+                            value={state.eventInfo.expectedGuests}
+                            onChange={(e) => dispatch({ type: 'UPDATE_EVENT_INFO', payload: { expectedGuests: e.target.value } })}
+                          />
                         </div>
+                      </motion.div>
+                    )}
 
-                        <div className="glass rounded-2xl p-6">
-                          <h4 className="text-cyan text-sm font-semibold tracking-wider uppercase mb-4">Event Information</h4>
-                          <div className="space-y-2">
-                            <p className="text-brand-white"><span className="text-gray-400">Event:</span> {state.eventInfo.eventName}</p>
-                            <p className="text-brand-white"><span className="text-gray-400">Type:</span> {state.eventInfo.eventType}</p>
-                            <p className="text-brand-white"><span className="text-gray-400">Location:</span> {state.eventInfo.location}</p>
-                            <p className="text-brand-white"><span className="text-gray-400">Date:</span> {state.eventInfo.date}</p>
-                            <p className="text-brand-white"><span className="text-gray-400">Time:</span> {state.eventInfo.startTime} - {state.eventInfo.endTime}</p>
-                            <p className="text-brand-white"><span className="text-gray-400">Guests:</span> {state.eventInfo.expectedGuests || 'N/A'}</p>
-                          </div>
+                    {step === 3 && (
+                      <motion.div variants={staggerContainer(0.05)} initial="initial" animate="animate">
+                        <h3 className="text-2xl font-display font-bold text-brand-white mb-8 flex items-center gap-3">
+                          <Monitor size={24} className="text-cyan" />
+                          Select Services
+                        </h3>
+                        <div className="grid sm:grid-cols-2 gap-4">
+                          {serviceList.map((service) => (
+                            <Checkbox
+                              key={service.id}
+                              label={service.label}
+                              icon={service.icon}
+                              checked={state.services.includes(service.id)}
+                              onChange={() => dispatch({ type: 'TOGGLE_SERVICE', payload: service.id })}
+                            />
+                          ))}
                         </div>
-
-                        <div className="glass rounded-2xl p-6">
-                          <h4 className="text-cyan text-sm font-semibold tracking-wider uppercase mb-4">Selected Services</h4>
-                          <div className="flex flex-wrap gap-2">
-                            {state.services.length > 0 ? state.services.map((s) => (
-                              <span key={s} className="px-4 py-2 rounded-xl bg-cyan/10 text-cyan text-sm font-medium">
-                                {SERVICES.find((svc) => svc.id === s)?.title || s}
-                              </span>
-                            )) : <span className="text-gray-400">No services selected</span>}
-                          </div>
+                        <div className="mt-8 space-y-6">
+                          <Textarea
+                            label="Additional Notes"
+                            icon={FileText}
+                            value={state.additionalNotes}
+                            onChange={(e) => dispatch({ type: 'UPDATE_NOTES', payload: e.target.value })}
+                          />
+                          <Input
+                            label="Estimated Budget"
+                            icon={DollarSign}
+                            type="text"
+                            placeholder="e.g. PHP 50,000 - PHP 100,000"
+                            value={state.estimatedBudget}
+                            onChange={(e) => dispatch({ type: 'UPDATE_BUDGET', payload: e.target.value })}
+                          />
                         </div>
+                      </motion.div>
+                    )}
 
-                        {(state.additionalNotes || state.estimatedBudget) && (
+                    {step === 4 && (
+                      <motion.div variants={staggerContainer(0.05)} initial="initial" animate="animate">
+                        <h3 className="text-2xl font-display font-bold text-brand-white mb-8 flex items-center gap-3">
+                          <CheckCircle size={24} className="text-cyan" />
+                          Review Your Booking
+                        </h3>
+
+                        <div className="space-y-6">
                           <div className="glass rounded-2xl p-6">
-                            <h4 className="text-cyan text-sm font-semibold tracking-wider uppercase mb-4">Additional Details</h4>
-                            {state.additionalNotes && <p className="text-gray-300 mb-2"><span className="text-gray-400">Notes:</span> {state.additionalNotes}</p>}
-                            {state.estimatedBudget && <p className="text-gray-300"><span className="text-gray-400">Budget:</span> {state.estimatedBudget}</p>}
+                            <h4 className="text-cyan text-sm font-semibold tracking-wider uppercase mb-4">Customer Information</h4>
+                            <div className="space-y-2">
+                              <p className="text-brand-white"><span className="text-gray-400">Name:</span> {state.customerInfo.name}</p>
+                              <p className="text-brand-white"><span className="text-gray-400">Email:</span> {state.customerInfo.email}</p>
+                              <p className="text-brand-white"><span className="text-gray-400">Phone:</span> {state.customerInfo.phone}</p>
+                            </div>
                           </div>
-                        )}
-                      </div>
-                    </motion.div>
-                  )}
-                </motion.div>
 
-                <div className="flex justify-between mt-10">
-                  {step > 1 ? (
-                    <Button variant="ghost" onClick={() => setStep(step - 1)}>
-                      <ArrowLeft size={16} className="mr-2" />
-                      Back
-                    </Button>
-                  ) : <div />}
-                  {step < 4 ? (
-                    <Button onClick={handleNext} icon={ArrowRight} iconPosition="right">
-                      Continue
-                    </Button>
-                  ) : (
-                    <Button onClick={handleSubmit} icon={CheckCircle} iconPosition="right">
-                      Submit Booking
-                    </Button>
-                  )}
+                          <div className="glass rounded-2xl p-6">
+                            <h4 className="text-cyan text-sm font-semibold tracking-wider uppercase mb-4">Event Information</h4>
+                            <div className="space-y-2">
+                              <p className="text-brand-white"><span className="text-gray-400">Event:</span> {state.eventInfo.eventName}</p>
+                              <p className="text-brand-white"><span className="text-gray-400">Type:</span> {state.eventInfo.eventType}</p>
+                              <p className="text-brand-white"><span className="text-gray-400">Location:</span> {state.eventInfo.location}</p>
+                              <p className="text-brand-white"><span className="text-gray-400">Date:</span> {state.eventInfo.date}</p>
+                              <p className="text-brand-white"><span className="text-gray-400">Time:</span> {state.eventInfo.startTime} - {state.eventInfo.endTime}</p>
+                              <p className="text-brand-white"><span className="text-gray-400">Guests:</span> {state.eventInfo.expectedGuests || 'N/A'}</p>
+                            </div>
+                          </div>
+
+                          <div className="glass rounded-2xl p-6">
+                            <h4 className="text-cyan text-sm font-semibold tracking-wider uppercase mb-4">Selected Services</h4>
+                            <div className="flex flex-wrap gap-2">
+                              {state.services.length > 0 ? state.services.map((s) => (
+                                <span key={s} className="px-4 py-2 rounded-xl bg-cyan/10 text-cyan text-sm font-medium">
+                                  {SERVICES.find((svc) => svc.id === s)?.title || s}
+                                </span>
+                              )) : <span className="text-gray-400">No services selected</span>}
+                            </div>
+                          </div>
+
+                          {(state.additionalNotes || state.estimatedBudget) && (
+                            <div className="glass rounded-2xl p-6">
+                              <h4 className="text-cyan text-sm font-semibold tracking-wider uppercase mb-4">Additional Details</h4>
+                              {state.additionalNotes && <p className="text-gray-300 mb-2"><span className="text-gray-400">Notes:</span> {state.additionalNotes}</p>}
+                              {state.estimatedBudget && <p className="text-gray-300"><span className="text-gray-400">Budget:</span> {state.estimatedBudget}</p>}
+                            </div>
+                          )}
+                        </div>
+                      </motion.div>
+                    )}
+                  </motion.div>
+
+                  <div className="flex justify-between mt-10">
+                    {step > 1 ? (
+                      <Button variant="ghost" onClick={() => { setStep(step - 1); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
+                        <ArrowLeft size={16} className="mr-2" />
+                        Back
+                      </Button>
+                    ) : <div />}
+                    {step < 4 ? (
+                      <Button onClick={handleNext} icon={ArrowRight} iconPosition="right">
+                        Continue
+                      </Button>
+                    ) : (
+                      <Button onClick={handleSubmit} icon={CheckCircle} iconPosition="right">
+                        Submit Booking
+                      </Button>
+                    )}
+                  </div>
                 </div>
-              </div>
             </>
           )}
         </div>

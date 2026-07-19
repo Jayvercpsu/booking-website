@@ -96,6 +96,10 @@ export const mockReviews = [
   { id: 7, name: 'Maria Gonzales', email: 'maria.g@email.com', rating: 3, content: 'The LED wall was nice but we had some minor setup delays. Overall still a good experience.', eventType: 'Birthday', avatar: '', status: 'pending', submittedAt: '2026-03-05' },
 ];
 
+export const mockUsers = [
+  { id: 1, username: 'user', name: 'User', email: 'user@email.com', password: 'user', createdAt: '2026-01-01' },
+];
+
 export const mockSales = [
   { id: 1, name: 'Wireless Handheld Microphone', type: 'individual', category: 'Audio Equipment', price: 8500, stock: 15, status: 'in-stock', image: 'https://images.unsplash.com/photo-1590602847861-f357a9332bbc?w=200&q=60' },
   { id: 2, name: 'Wireless Headset Microphone', type: 'individual', category: 'Audio Equipment', price: 12000, stock: 8, status: 'in-stock', image: 'https://images.unsplash.com/photo-1590650151152-662c6b653b39?w=200&q=60' },

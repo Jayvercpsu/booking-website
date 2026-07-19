@@ -3,6 +3,7 @@ import { Toaster } from 'react-hot-toast';
 import { BookingProvider } from './context/BookingContext';
 import { AuthProvider } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
+import { UserAuthProvider } from './context/UserAuthContext';
 import AppRoutes from './routes';
 import ScrollToTop from './components/ScrollToTop';
 
@@ -11,6 +12,7 @@ export default function App() {
     <BrowserRouter>
       <AuthProvider>
         <ThemeProvider>
+          <UserAuthProvider>
           <BookingProvider>
           <AppRoutes />
           <ScrollToTop />
@@ -32,6 +34,7 @@ export default function App() {
           }}
         />
         </BookingProvider>
+        </UserAuthProvider>
         </ThemeProvider>
       </AuthProvider>
     </BrowserRouter>

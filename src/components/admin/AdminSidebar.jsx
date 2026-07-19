@@ -1,5 +1,5 @@
 import { useLocation, useNavigate } from 'react-router-dom';
-import { LayoutDashboard, CalendarCheck, Users, MessageSquare, Package, ShoppingBag, ClipboardList, Star, LogOut } from 'lucide-react';
+import { LayoutDashboard, CalendarCheck, Users, MessageSquare, Package, ShoppingBag, ClipboardList, Star, LogOut, UserCheck } from 'lucide-react';
 import logo from '../../assets/images/logo.jpg';
 
 const navLinks = [
@@ -8,6 +8,7 @@ const navLinks = [
   { path: '/admin/rentals', label: 'Rentals', icon: Package },
   { path: '/admin/sales', label: 'Sales', icon: ShoppingBag },
   { path: '/admin/inventory', label: 'Inventory', icon: ClipboardList },
+  { path: '/admin/users', label: 'Users', icon: UserCheck },
   { path: '/admin/subscribers', label: 'Subscribers', icon: Users },
   { path: '/admin/reviews', label: 'Reviews', icon: Star },
   { path: '/admin/messages', label: 'Messages', icon: MessageSquare },

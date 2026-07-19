@@ -4,6 +4,7 @@ import { Calendar, ChevronRight, Volume2, Monitor, Lightbulb, Layers, Star, Quot
 import { SERVICES } from '../utils/constants';
 import { mockReviews } from '../utils/mockData';
 import { fadeIn, staggerContainer } from '../utils/animations';
+import { useUserAuth } from '../context/UserAuthContext';
 import Button from '../components/Button';
 import SectionTitle from '../components/SectionTitle';
 import AnimatedCounter from '../components/AnimatedCounter';
@@ -50,9 +51,14 @@ function FloatingShape({ delay, size, position, color }) {
 
 function HeroSection() {
   const navigate = useNavigate();
+  const { isLoggedIn } = useUserAuth();
   const goToBooking = () => {
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
-    navigate('/booking');
+    if (!isLoggedIn) {
+      navigate('/signup?redirect=/booking');
+    } else {
+      navigate('/booking');
+    }
   };
 
   const headingLines = [
@@ -389,9 +395,14 @@ function TestimonialsSection({ reviews, onOpenReviewModal }) {
 
 function CTASection() {
   const navigate = useNavigate();
+  const { isLoggedIn } = useUserAuth();
   const goToBooking = () => {
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
-    navigate('/booking');
+    if (!isLoggedIn) {
+      navigate('/signup?redirect=/booking');
+    } else {
+      navigate('/booking');
+    }
   };
 
   return (

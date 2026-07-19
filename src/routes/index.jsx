@@ -4,6 +4,7 @@ import { AnimatePresence } from 'framer-motion';
 import MainLayout from '../layouts/MainLayout';
 import AdminLayout from '../layouts/AdminLayout';
 import ProtectedRoute from '../components/ProtectedRoute';
+import UserProtectedRoute from '../components/UserProtectedRoute';
 
 const Home = lazy(() => import('../pages/Home'));
 const Services = lazy(() => import('../pages/Services'));
@@ -31,6 +32,9 @@ const AddRental = lazy(() => import('../pages/admin/AddRental'));
 const AddProduct = lazy(() => import('../pages/admin/AddProduct'));
 const Inventory = lazy(() => import('../pages/admin/Inventory'));
 const Reviews = lazy(() => import('../pages/admin/Reviews'));
+const AdminUsers = lazy(() => import('../pages/admin/Users'));
+const AuthPage = lazy(() => import('../pages/user/AuthPage'));
+const MyBookings = lazy(() => import('../pages/user/MyBookings'));
 
 function RouteLoader() {
   return (
@@ -52,7 +56,10 @@ export default function AppRoutes() {
             <Route path="/sales" element={<Sales />} />
             <Route path="/sales/:id" element={<SaleProduct />} />
             <Route path="/gallery" element={<Gallery />} />
-            <Route path="/booking" element={<Booking />} />
+            <Route path="/login" element={<AuthPage />} />
+            <Route path="/signup" element={<AuthPage />} />
+            <Route path="/my-bookings" element={<UserProtectedRoute><MyBookings /></UserProtectedRoute>} />
+            <Route path="/booking" element={<UserProtectedRoute><Booking /></UserProtectedRoute>} />
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/faq" element={<Faq />} />
@@ -83,6 +90,7 @@ export default function AppRoutes() {
             <Route path="reviews" element={<Reviews />} />
             <Route path="messages" element={<Messages />} />
             <Route path="messages/:id" element={<MessageDetail />} />
+            <Route path="users" element={<AdminUsers />} />
           </Route>
         </Routes>
       </Suspense>

@@ -1,10 +1,11 @@
 import { useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { CalendarCheck, Users, DollarSign, TrendingUp, ArrowRight, BarChart3, PieChart, TrendingDown, Activity } from 'lucide-react';
+import { CalendarCheck, Users, DollarSign, TrendingUp, ArrowRight, BarChart3, PieChart, TrendingDown, Activity, UserCheck } from 'lucide-react';
 import AdminStatsCard from '../../components/admin/AdminStatsCard';
 import DataTable from '../../components/admin/DataTable';
 import { mockBookings, dashboardStats } from '../../utils/mockData';
+import { useUserAuth } from '../../context/UserAuthContext';
 
 const statusBadge = (status) => {
   const map = {
@@ -20,6 +21,7 @@ const formatCurrency = (amount) =>
 
 export default function Dashboard() {
   const navigate = useNavigate();
+  const { users } = useUserAuth();
   const [recentBookings] = useState(() => mockBookings.slice(0, 5));
 
   const maxRevenue = useMemo(
@@ -101,6 +103,14 @@ export default function Dashboard() {
           trend={-5.2}
           trendLabel="vs last month"
           color="rose"
+        />
+        <AdminStatsCard
+          icon={UserCheck}
+          value={users.length}
+          label="Registered Users"
+          trend={15}
+          trendLabel="total signups"
+          color="violet"
         />
       </div>
 
