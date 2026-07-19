@@ -28,6 +28,7 @@ export default function Contact() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
     toast.success('Message sent! We will get back to you soon.');
     setFormData({ name: '', email: '', phone: '', subject: '', message: '' });
   };

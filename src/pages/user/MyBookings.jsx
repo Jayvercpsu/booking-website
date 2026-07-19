@@ -269,22 +269,20 @@ export default function MyBookings() {
         )}
       </Modal>
 
-      <Modal isOpen={!!cancelTarget} onClose={() => setCancelTarget(null)}>
+      <Modal isOpen={!!cancelTarget} onClose={() => setCancelTarget(null)} size="max-w-md">
         {cancelTarget && (
-          <div className="p-6 max-w-sm w-full text-center">
-            <div className="w-16 h-16 rounded-2xl bg-rose/10 flex items-center justify-center mx-auto mb-4 border border-rose/20">
-              <AlertCircle size={32} className="text-rose" />
+          <div className="text-center -mt-2">
+            <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-rose/20 to-rose/5 flex items-center justify-center mx-auto mb-5 border border-rose/20">
+              <AlertCircle size={36} className="text-rose" />
             </div>
-            <h2 className="text-2xl font-display font-bold text-brand-white mb-3">Cancel Booking?</h2>
-            <p className="text-gray-400 mb-2">
-              Are you sure you want to cancel this booking?
-            </p>
-            <p className="text-sm text-gray-500 mb-8">
+            <h2 className="text-2xl font-display font-bold text-brand-white mb-2">Cancel Booking?</h2>
+            <p className="text-gray-400 mb-1">This action cannot be undone.</p>
+            <p className="text-sm text-gray-500 mb-8 p-3 rounded-xl bg-white/5 border border-white/5">
               "{cancelTarget.eventInfo?.eventName || 'Untitled Event'}"
             </p>
             <div className="flex gap-3">
-              <Button variant="ghost" className="flex-1!" onClick={() => setCancelTarget(null)}>Keep Booking</Button>
-              <Button className="flex-1! bg-rose! hover:bg-rose/80!" onClick={handleCancel}>Yes, Cancel</Button>
+              <Button variant="secondary" className="flex-1!" onClick={() => setCancelTarget(null)}>Keep Booking</Button>
+              <Button className="flex-1! bg-rose! hover:bg-rose/80! shadow-lg shadow-rose/20!" onClick={handleCancel}>Yes, Cancel</Button>
             </div>
           </div>
         )}

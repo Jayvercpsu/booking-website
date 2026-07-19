@@ -37,6 +37,7 @@ export default function AuthPage() {
       toast.error('Password must be at least 6 characters');
       return;
     }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
     setLoading(true);
     const result = signup(form.username, form.name, form.email, form.password);
     setLoading(false);
@@ -54,6 +55,7 @@ export default function AuthPage() {
       toast.error('Please fill in all fields');
       return;
     }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
     setLoading(true);
     const result = login(form.username, form.password);
     setLoading(false);
@@ -130,7 +132,7 @@ export default function AuthPage() {
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-3 top-[42px] text-gray-400 hover:text-cyan transition-colors"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-cyan transition-colors"
                     >
                       {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                     </button>
@@ -196,7 +198,7 @@ export default function AuthPage() {
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-3 top-[42px] text-gray-400 hover:text-cyan transition-colors"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-cyan transition-colors"
                     >
                       {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                     </button>

@@ -91,6 +91,51 @@
   color: #9ca3af;
 }
 
+[data-theme="light"] input,
+[data-theme="light"] select,
+[data-theme="light"] textarea {
+  background-color: #ffffff;
+  border-color: #d1d1d6;
+  color: #1d1d1f;
+}
+
+[data-theme="light"] input:focus,
+[data-theme="light"] select:focus,
+[data-theme="light"] textarea:focus {
+  border-color: #22DCD9;
+  box-shadow: 0 0 0 3px rgba(34, 220, 217, 0.15);
+}
+
+[data-theme="light"] .glass-hover:hover {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(34, 220, 217, 0.3);
+}
+
+[data-theme="light"] .bg-brand-card {
+  background-color: #ffffff;
+}
+
+[data-theme="light"] .border-brand-border {
+  border-color: #d1d1d6;
+}
+
+[data-theme="light"] ::-webkit-scrollbar-track {
+  background: #f5f5f7;
+}
+
+[data-theme="light"] ::-webkit-scrollbar-thumb {
+  background: #d1d1d6;
+}
+
+[data-theme="light"] .admin-sidebar {
+  background-color: #ffffff;
+  border-color: #d1d1d6;
+}
+
+[data-theme="light"] .hover\:bg-brand-dark2\/50:hover {
+  background-color: rgba(0, 0, 0, 0.04);
+}
+
 .admin-action-trigger {
   color: #ffffff;
 }

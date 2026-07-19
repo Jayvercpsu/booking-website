@@ -4,11 +4,12 @@ const ThemeContext = createContext(null);
 
 export function ThemeProvider({ children }) {
   const [theme, setTheme] = useState(() => {
-    return localStorage.getItem('admin_theme') || 'dark';
+    return localStorage.getItem('site_theme') || 'dark';
   });
 
   useEffect(() => {
-    localStorage.setItem('admin_theme', theme);
+    localStorage.setItem('site_theme', theme);
+    document.documentElement.setAttribute('data-theme', theme);
   }, [theme]);
 
   const toggleTheme = () => {

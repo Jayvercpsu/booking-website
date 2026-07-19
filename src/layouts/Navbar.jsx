@@ -1,9 +1,10 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Calendar, ChevronDown, LogOut, User, LayoutList } from 'lucide-react';
+import { Menu, X, Calendar, ChevronDown, LogOut, User, LayoutList, Sun, Moon } from 'lucide-react';
 import { NAV_LINKS } from '../utils/constants';
 import { useUserAuth } from '../context/UserAuthContext';
+import { useTheme } from '../context/ThemeContext';
 import Button from '../components/Button';
 import logo from '../assets/images/logo.jpg';
 
@@ -15,6 +16,7 @@ const servicesDropdown = [
 
 export default function Navbar() {
   const { isLoggedIn, currentUser, logout } = useUserAuth();
+  const { theme, toggleTheme } = useTheme();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -164,6 +166,17 @@ export default function Navbar() {
           </div>
 
           <div className="hidden lg:flex items-center gap-3">
+            <button
+              onClick={toggleTheme}
+              className="p-2 rounded-xl hover:bg-white/5 transition-colors"
+              aria-label="Toggle theme"
+            >
+              {theme === 'dark' ? (
+                <Moon size={18} className="text-gray-400 hover:text-cyan transition-colors" />
+              ) : (
+                <Sun size={18} className="text-amber" />
+              )}
+            </button>
             {isLoggedIn ? (
               <div className="relative">
                 <button

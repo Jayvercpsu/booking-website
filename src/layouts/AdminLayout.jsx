@@ -39,7 +39,7 @@ export default function AdminLayout() {
   };
 
   return (
-    <div className="min-h-screen bg-brand-dark" data-theme={theme}>
+    <div className="min-h-screen bg-brand-dark">
       <AdminSidebar onLogoutClick={() => setShowLogout(true)} />
 
       <div className="ml-64">
