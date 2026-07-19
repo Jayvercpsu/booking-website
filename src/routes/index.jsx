@@ -26,6 +26,11 @@ const SaleDetail = lazy(() => import('../pages/admin/SaleDetail'));
 const Subscribers = lazy(() => import('../pages/admin/Subscribers'));
 const Messages = lazy(() => import('../pages/admin/Messages'));
 const MessageDetail = lazy(() => import('../pages/admin/MessageDetail'));
+const RentalDetail = lazy(() => import('../pages/admin/RentalDetail'));
+const AddRental = lazy(() => import('../pages/admin/AddRental'));
+const AddProduct = lazy(() => import('../pages/admin/AddProduct'));
+const Inventory = lazy(() => import('../pages/admin/Inventory'));
+const Reviews = lazy(() => import('../pages/admin/Reviews'));
 
 function RouteLoader() {
   return (
@@ -68,9 +73,14 @@ export default function AppRoutes() {
             <Route path="bookings" element={<Bookings />} />
             <Route path="bookings/:id" element={<BookingDetail />} />
             <Route path="rentals" element={<AdminRentals />} />
+            <Route path="rentals/add" element={<AddRental />} />
+            <Route path="rentals/:id" element={<RentalDetail />} />
             <Route path="sales" element={<AdminSales />} />
+            <Route path="sales/add" element={<AddProduct />} />
             <Route path="sales/:id" element={<SaleDetail />} />
+            <Route path="inventory" element={<Inventory />} />
             <Route path="subscribers" element={<Subscribers />} />
+            <Route path="reviews" element={<Reviews />} />
             <Route path="messages" element={<Messages />} />
             <Route path="messages/:id" element={<MessageDetail />} />
           </Route>

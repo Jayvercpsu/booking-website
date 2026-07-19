@@ -1,18 +1,21 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { MessageSquare, Eye, Trash2, Phone } from 'lucide-react';
+import { MessageSquare, Eye, Trash2 } from 'lucide-react';
 import DataTable from '../../components/admin/DataTable';
 import ActionMenu from '../../components/admin/ActionMenu';
+import ConfirmModal from '../../components/admin/ConfirmModal';
 import { mockMessages } from '../../utils/mockData';
 import toast from 'react-hot-toast';
 
 export default function Messages() {
   const [messages, setMessages] = useState(mockMessages);
+  const [deleteTarget, setDeleteTarget] = useState(null);
   const navigate = useNavigate();
 
   const handleDelete = (id) => {
     setMessages((prev) => prev.filter((m) => m.id !== id));
+    setDeleteTarget(null);
     toast.success('Message deleted');
   };
 
@@ -58,12 +61,20 @@ export default function Messages() {
             <ActionMenu
               items={[
                 { label: 'View', icon: Eye, onClick: () => navigate(`/admin/messages/${row.id}`) },
-                { label: 'Delete', icon: Trash2, onClick: () => handleDelete(row.id), confirm: true, confirmTitle: 'Delete Message', confirmMessage: 'Are you sure you want to delete this message? This action cannot be undone.', className: 'admin-action-danger' },
+                { label: 'Delete', icon: Trash2, onClick: () => setDeleteTarget(row.id), className: 'admin-action-danger' },
               ]}
             />
           )}
         />
       </motion.div>
+
+      <ConfirmModal
+        isOpen={!!deleteTarget}
+        onClose={() => setDeleteTarget(null)}
+        onConfirm={() => handleDelete(deleteTarget)}
+        title="Delete Message"
+        message="Are you sure you want to delete this message? This action cannot be undone."
+      />
     </div>
   );
 }

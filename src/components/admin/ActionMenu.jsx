@@ -1,11 +1,9 @@
 import { useState, useRef, useEffect } from 'react';
 import { MoreVertical } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import ConfirmModal from './ConfirmModal';
 
 export default function ActionMenu({ items }) {
   const [open, setOpen] = useState(false);
-  const [confirmItem, setConfirmItem] = useState(null);
   const ref = useRef(null);
 
   useEffect(() => {
@@ -18,11 +16,7 @@ export default function ActionMenu({ items }) {
 
   const handleItemClick = (item) => {
     setOpen(false);
-    if (item.confirm) {
-      setConfirmItem(item);
-    } else {
-      item.onClick();
-    }
+    item.onClick();
   };
 
   return (
@@ -55,16 +49,6 @@ export default function ActionMenu({ items }) {
           </motion.div>
         )}
       </AnimatePresence>
-
-      <ConfirmModal
-        isOpen={!!confirmItem}
-        onClose={() => setConfirmItem(null)}
-        onConfirm={() => { confirmItem?.onClick(); setConfirmItem(null); }}
-        title={confirmItem?.confirmTitle || 'Confirm'}
-        message={confirmItem?.confirmMessage || 'Are you sure you want to proceed?'}
-        confirmLabel={confirmItem?.confirmLabel || 'Delete'}
-        isDestructive={confirmItem?.isDestructive !== false}
-      />
     </div>
   );
 }

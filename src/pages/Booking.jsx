@@ -3,9 +3,9 @@ import { motion } from 'framer-motion';
 import {
   User, Mail, Phone, Calendar, Clock, MapPin, Users, FileText,
   DollarSign, Monitor, Volume2, Lightbulb, Layers, ArrowRight,
-  CheckCircle, ArrowLeft
+  CheckCircle, ArrowLeft, ExternalLink
 } from 'lucide-react';
-import { EVENT_TYPES, SERVICES } from '../utils/constants';
+import { COMPANY, EVENT_TYPES, SERVICES } from '../utils/constants';
 import { fadeIn, staggerContainer } from '../utils/animations';
 import SectionTitle from '../components/SectionTitle';
 import Button from '../components/Button';
@@ -141,12 +141,27 @@ export default function Booking() {
               </motion.h3>
 
               <motion.p
-                className="text-gray-400 mb-8 max-w-md mx-auto"
+                className="text-gray-400 mb-2 max-w-md mx-auto"
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4 }}
               >
                 Your reservation is complete. We received your details and will contact you soon.
+              </motion.p>
+              <motion.p
+                className="text-gray-400 text-sm mb-8 max-w-md mx-auto"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.45 }}
+              >
+                Need to cancel or modify? Reply to your confirmation email{' '}
+                <a href={`mailto:${COMPANY.email}`} className="text-cyan hover:underline inline-flex items-center gap-1">
+                  <Mail size={14} /> {COMPANY.email}
+                </a>{' '}
+                or message us on{' '}
+                <a href={COMPANY.facebook} target="_blank" rel="noopener noreferrer" className="text-cyan hover:underline inline-flex items-center gap-1">
+                  <ExternalLink size={14} /> Facebook Messenger
+                </a>.
               </motion.p>
 
               <motion.div

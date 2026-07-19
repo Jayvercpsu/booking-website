@@ -4,14 +4,17 @@ import { Users, Download, Trash2 } from 'lucide-react';
 import * as XLSX from 'xlsx';
 import DataTable from '../../components/admin/DataTable';
 import ActionMenu from '../../components/admin/ActionMenu';
+import ConfirmModal from '../../components/admin/ConfirmModal';
 import { mockSubscribers } from '../../utils/mockData';
 import toast from 'react-hot-toast';
 
 export default function Subscribers() {
   const [subscribers, setSubscribers] = useState(mockSubscribers);
+  const [deleteTarget, setDeleteTarget] = useState(null);
 
   const handleDelete = (id) => {
     setSubscribers((prev) => prev.filter((s) => s.id !== id));
+    setDeleteTarget(null);
     toast.success('Subscriber deleted');
   };
 
@@ -82,12 +85,20 @@ export default function Subscribers() {
           actions={(row) => (
             <ActionMenu
               items={[
-                { label: 'Delete', icon: Trash2, onClick: () => handleDelete(row.id), confirm: true, confirmTitle: 'Delete Subscriber', confirmMessage: 'Are you sure you want to delete this subscriber? This action cannot be undone.', className: 'admin-action-danger' },
+                { label: 'Delete', icon: Trash2, onClick: () => setDeleteTarget(row.id), className: 'admin-action-danger' },
               ]}
             />
           )}
         />
       </motion.div>
+
+      <ConfirmModal
+        isOpen={!!deleteTarget}
+        onClose={() => setDeleteTarget(null)}
+        onConfirm={() => handleDelete(deleteTarget)}
+        title="Delete Subscriber"
+        message="Are you sure you want to delete this subscriber? This action cannot be undone."
+      />
     </div>
   );
 }

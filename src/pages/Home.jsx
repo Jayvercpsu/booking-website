@@ -1,7 +1,8 @@
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Calendar, ChevronRight, Volume2, Monitor, Lightbulb, Layers, Star, Quote } from 'lucide-react';
-import { SERVICES, TESTIMONIALS } from '../utils/constants';
+import { Calendar, ChevronRight, Volume2, Monitor, Lightbulb, Layers, Star, Quote, MessageSquare } from 'lucide-react';
+import { SERVICES } from '../utils/constants';
+import { mockReviews } from '../utils/mockData';
 import { fadeIn, staggerContainer } from '../utils/animations';
 import Button from '../components/Button';
 import SectionTitle from '../components/SectionTitle';
@@ -15,6 +16,7 @@ import { useState } from 'react';
 import ServiceModal from '../components/ServiceModal';
 import GalleryCard from '../components/GalleryCard';
 import Lightbox from '../components/Lightbox';
+import ReviewModal from '../components/ReviewModal';
 import { featuredGalleryImages, heroCarouselImages, serviceImages } from '../utils/featuredImages';
 
 const heroImages = heroCarouselImages;
@@ -297,7 +299,9 @@ function GalleryPreview() {
   );
 }
 
-function TestimonialsSection() {
+function TestimonialsSection({ reviews, onOpenReviewModal }) {
+  const approved = reviews.filter((r) => r.status === 'approved');
+
   return (
     <section className="section-padding relative">
       <div className="absolute inset-0 bg-linear-to-b from-brand-dark via-brand-dark2/50 to-brand-dark" />
@@ -320,8 +324,8 @@ function TestimonialsSection() {
           pagination={{ clickable: true, bulletClass: 'swiper-pagination-bullet !bg-cyan/40 !opacity-50', bulletActiveClass: '!bg-cyan !opacity-100' }}
           className="pb-14!"
         >
-          {TESTIMONIALS.map((testimonial, index) => (
-            <SwiperSlide key={index}>
+          {approved.map((review, index) => (
+            <SwiperSlide key={review.id}>
               <motion.div
                 className="glass rounded-2xl p-8 h-full"
                 initial={{ opacity: 0, y: 20 }}
@@ -331,28 +335,53 @@ function TestimonialsSection() {
               >
                 <Quote size={24} className="text-cyan/30 mb-4" />
                 <p className="text-gray-300 leading-relaxed mb-6 text-sm">
-                  {testimonial.content}
+                  {review.content}
                 </p>
                 <div className="flex items-center gap-2 mb-4">
-                  {Array.from({ length: testimonial.rating }).map((_, i) => (
+                  {Array.from({ length: review.rating }).map((_, i) => (
                     <Star key={i} size={16} className="text-amber fill-amber" />
                   ))}
                 </div>
                 <div className="flex items-center gap-3">
-                  <img
-                    src={testimonial.avatar}
-                    alt={testimonial.name}
-                    className="w-12 h-12 rounded-full object-cover"
-                  />
+                  {review.avatar ? (
+                    <img
+                      src={review.avatar}
+                      alt={review.name}
+                      className="w-12 h-12 rounded-full object-cover"
+                    />
+                  ) : (
+                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-cyan/30 to-lime/30 flex items-center justify-center text-brand-white font-bold text-sm">
+                      {review.name.split(' ').map((n) => n[0]).join('').slice(0, 2)}
+                    </div>
+                  )}
                   <div>
-                    <p className="text-brand-white font-semibold text-sm">{testimonial.name}</p>
-                    <p className="text-gray-500 text-xs">{testimonial.role}, {testimonial.company}</p>
+                    <p className="text-brand-white font-semibold text-sm">{review.name}</p>
+                    <p className="text-gray-500 text-xs">
+                      {review.role && review.company
+                        ? `${review.role}, ${review.company}`
+                        : review.eventType}
+                    </p>
                   </div>
                 </div>
               </motion.div>
             </SwiperSlide>
           ))}
         </Swiper>
+
+        <motion.div
+          className="text-center mt-10"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+        >
+          <button
+            onClick={onOpenReviewModal}
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl glass text-cyan hover:text-brand-white hover:border-cyan/30 transition-all font-semibold text-sm"
+          >
+            <MessageSquare size={18} />
+            Write a Review
+          </button>
+        </motion.div>
       </div>
     </section>
   );
@@ -401,14 +430,26 @@ function CTASection() {
 }
 
 export default function Home() {
+  const [reviews, setReviews] = useState(mockReviews);
+  const [showReviewModal, setShowReviewModal] = useState(false);
+
+  const handleReviewSubmit = (review) => {
+    setReviews((prev) => [review, ...prev]);
+  };
+
   return (
     <>
       <HeroSection />
       <ServicesPreview />
       <StatsSection />
       <GalleryPreview />
-      <TestimonialsSection />
+      <TestimonialsSection reviews={reviews} onOpenReviewModal={() => setShowReviewModal(true)} />
       <CTASection />
+      <ReviewModal
+        isOpen={showReviewModal}
+        onClose={() => setShowReviewModal(false)}
+        onSubmit={handleReviewSubmit}
+      />
     </>
   );
 }

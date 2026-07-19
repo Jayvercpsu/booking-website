@@ -1,6 +1,7 @@
 import { motion, AnimatePresence } from 'framer-motion';
-import { CheckCircle, X } from 'lucide-react';
+import { CheckCircle, X, ExternalLink, Mail } from 'lucide-react';
 import Button from './Button';
+import { COMPANY } from '../utils/constants';
 import { useEffect } from 'react';
 
 export default function SuccessModal({ isOpen, onClose, onBookAnother }) {
@@ -64,12 +65,27 @@ export default function SuccessModal({ isOpen, onClose, onBookAnother }) {
             </motion.h3>
 
             <motion.p
-              className="text-gray-400 mb-8"
+              className="text-gray-400 mb-1"
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4 }}
             >
-              Thank you for choosing Virtuoso. We will review your booking and get back to you within 24 hours.
+              Thank you for choosing {COMPANY.name}. We will review your booking and get back to you within 24 hours.
+            </motion.p>
+            <motion.p
+              className="text-gray-400 text-sm mb-8"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.45 }}
+            >
+              Need to cancel or modify? Reply to your confirmation email{' '}
+              <a href={`mailto:${COMPANY.email}`} className="text-cyan hover:underline inline-flex items-center gap-1">
+                <Mail size={14} /> {COMPANY.email}
+              </a>{' '}
+              or message us on{' '}
+              <a href={COMPANY.facebook} target="_blank" rel="noopener noreferrer" className="text-cyan hover:underline inline-flex items-center gap-1">
+                <ExternalLink size={14} /> Facebook Messenger
+              </a>.
             </motion.p>
 
             <motion.div
