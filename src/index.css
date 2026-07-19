@@ -1,0 +1,295 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cyan: #22DCD9;
+  --color-cyan-light: #5EEAE8;
+  --color-cyan-dark: #1AB8B5;
+  --color-lime: #ECFF05;
+  --color-lime-dark: #C2D904;
+  --color-yellowgreen: #E2F90C;
+  --color-amber: #FFAD03;
+  --color-amber-light: #FFC64A;
+  --color-brand-dark: #15030F;
+  --color-brand-dark2: #1a0a14;
+  --color-brand-dark3: #241018;
+  --color-brand-card: #2a1520;
+  --color-brand-border: #3a1f2b;
+  --color-brand-white: #FEFEFE;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Playfair Display', serif;
+}
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-brand-dark);
+    color: var(--color-brand-white);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: rgba(34, 220, 217, 0.25);
+    color: #FEFEFE;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-brand-dark);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-brand-border);
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-cyan);
+  }
+}
+
+[data-theme="light"] {
+  --color-brand-dark: #f5f5f7;
+  --color-brand-dark2: #ffffff;
+  --color-brand-dark3: #e8e8ed;
+  --color-brand-card: #ffffff;
+  --color-brand-border: #d1d1d6;
+  --color-brand-white: #1d1d1f;
+}
+
+[data-theme="light"] .glass {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="light"] .text-gray-300,
+[data-theme="light"] .text-gray-400,
+[data-theme="light"] .text-gray-500,
+[data-theme="light"] button:not(.text-cyan):not(.text-rose):not(.text-amber):not(.text-green-400):not(.text-brand-white) {
+  color: #374151;
+}
+
+[data-theme="light"] .text-gray-300 {
+  color: #1f2937;
+}
+
+[data-theme="light"] input::placeholder {
+  color: #9ca3af;
+}
+
+.admin-action-trigger {
+  color: #ffffff;
+}
+
+.admin-action-trigger:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.admin-action-dropdown {
+  background: #2a1520;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.admin-action-item {
+  color: #ffffff;
+}
+
+.admin-action-item:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.admin-action-danger {
+  color: #fb7185;
+}
+
+.admin-action-danger:hover {
+  color: #ffffff;
+  background: rgba(244, 63, 94, 0.22);
+}
+
+[data-theme="light"] .admin-action-trigger {
+  color: #000000;
+}
+
+[data-theme="light"] .admin-action-trigger:hover {
+  color: #000000;
+  background: rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="light"] .admin-action-dropdown {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="light"] .admin-action-item {
+  color: #000000;
+}
+
+[data-theme="light"] .admin-action-item:hover {
+  color: #000000;
+  background: rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="light"] .admin-action-danger {
+  color: #dc2626;
+}
+
+[data-theme="light"] .admin-action-danger:hover {
+  color: #991b1b;
+  background: rgba(220, 38, 38, 0.12);
+}
+
+.admin-logout-icon {
+  color: #ffffff;
+}
+
+[data-theme="light"] .admin-logout-icon {
+  color: #000000;
+}
+
+@layer utilities {
+  .text-gradient {
+    background: linear-gradient(135deg, var(--color-cyan), var(--color-lime));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-warm {
+    background: linear-gradient(135deg, var(--color-amber), var(--color-lime));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-brilliance {
+    background: linear-gradient(135deg, #22DCD9, #22c55e, #ECFF05);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  @keyframes hero-zoom {
+    from { transform: scale(1); }
+    to { transform: scale(1.12); }
+  }
+
+  .hero-zoom {
+    animation: hero-zoom 20s ease-in-out infinite alternate;
+  }
+
+  .hero-vignette {
+    background: radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,0.75) 100%);
+  }
+
+  .hero-blur-panel {
+    background: linear-gradient(to right, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.08) 100%);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+
+  .glass {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .glass-hover:hover {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(34, 220, 217, 0.25);
+  }
+
+  .cyan-border {
+    border: 1px solid rgba(34, 220, 217, 0.25);
+  }
+
+  .cyan-glow {
+    box-shadow: 0 0 20px rgba(34, 220, 217, 0.12), 0 0 40px rgba(34, 220, 217, 0.04);
+  }
+
+  .cyan-glow-hover:hover {
+    box-shadow: 0 0 25px rgba(34, 220, 217, 0.2), 0 0 50px rgba(34, 220, 217, 0.08);
+  }
+
+  .section-padding {
+    padding: 100px 24px;
+    content-visibility: auto;
+    contain-intrinsic-size: 1px 900px;
+  }
+
+  .container-premium {
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  .carousel-with-arrows .swiper-button-prev,
+  .carousel-with-arrows .swiper-button-next {
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    background: transparent;
+    border: 0;
+    color: rgba(255, 255, 255, 0.86);
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+    opacity: 0;
+    transform: translateX(0);
+    transition: opacity 180ms ease, color 180ms ease, transform 180ms ease;
+  }
+
+  .carousel-with-arrows:hover .swiper-button-prev,
+  .carousel-with-arrows:hover .swiper-button-next,
+  .carousel-with-arrows:focus-within .swiper-button-prev,
+  .carousel-with-arrows:focus-within .swiper-button-next {
+    opacity: 1;
+  }
+
+  .carousel-with-arrows .swiper-button-prev:hover,
+  .carousel-with-arrows .swiper-button-next:hover {
+    color: var(--color-cyan);
+  }
+
+  .carousel-with-arrows .swiper-button-prev:hover {
+    transform: translateX(-3px);
+  }
+
+  .carousel-with-arrows .swiper-button-next:hover {
+    transform: translateX(3px);
+  }
+
+  .carousel-with-arrows .swiper-button-prev::after,
+  .carousel-with-arrows .swiper-button-next::after {
+    font-size: 24px;
+    font-weight: 400;
+  }
+
+  @media (max-width: 767px) {
+    .carousel-with-arrows .swiper-button-prev,
+    .carousel-with-arrows .swiper-button-next {
+      opacity: 1;
+      width: 36px;
+      height: 36px;
+    }
+
+    .carousel-with-arrows .swiper-button-prev::after,
+    .carousel-with-arrows .swiper-button-next::after {
+      font-size: 20px;
+    }
+  }
+}
